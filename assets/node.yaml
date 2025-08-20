@@ -27,6 +27,7 @@ spec:
           securityContext:
             privileged: true
             allowPrivilegeEscalation: true
+            readOnlyRootFilesystem: true
           imagePullPolicy: Always
           image: ${DRIVER_IMAGE}
           args:
@@ -76,6 +77,8 @@ spec:
               cpu: 10m
           terminationMessagePolicy: FallbackToLogsOnError
         - name: csi-node-driver-registrar
+          securityContext:
+            readOnlyRootFilesystem: true
           image: ${NODE_DRIVER_REGISTRAR_IMAGE}
           args:
             - --csi-address=$(ADDRESS)
@@ -101,6 +104,8 @@ spec:
               cpu: 5m
           terminationMessagePolicy: FallbackToLogsOnError
         - name: csi-liveness-probe
+          securityContext:
+            readOnlyRootFilesystem: true
           image: ${LIVENESS_PROBE_IMAGE}
           args:
             - --csi-address=/csi/csi.sock
